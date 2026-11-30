@@ -4,274 +4,417 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MY ARCHIVE | 영화·게임 보관함</title>
+<title>My Archive</title>
+
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;
- font-family:"Noto Sans KR",system-ui,sans-serif;
- background:#10121c;
- color:#f5f5fa;
- line-height:1.6;
+:root {
+  --accent:#e2557a;
+  --bg:#101116;
+  --card:#1b1c24;
+  --text:#f5f5f7;
+  --sub:#a5a5b0;
+  --border:#30313b;
 }
-main{max-width:900px;margin:auto;padding:25px 18px 110px}
-header{
- display:flex;justify-content:space-between;
- align-items:center;padding:15px 0 25px;
+
+* {
+  box-sizing:border-box;
 }
-.logo{font-size:22px;font-weight:900;letter-spacing:1px}
-.logo span{color:#a78bfa}
-.profile{
- width:42px;height:42px;border-radius:50%;
- background:#29263e;display:grid;place-items:center;
- font-size:21px;
+
+body {
+  margin:0;
+  font-family:"Noto Sans KR",system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
 }
-.hero{
- padding:32px 24px;border-radius:22px;
- background:linear-gradient(135deg,#292044,#172b48);
- margin-bottom:25px;
+
+main {
+  max-width:760px;
+  margin:0 auto;
+  padding:24px 16px 100px;
 }
-.hero small{color:#c4b5fd;font-weight:700}
-.hero h1{font-size:30px;margin:8px 0}
-.hero p{color:#c4c5d5;font-size:14px}
-.btn{
- display:inline-block;background:#8b5cf6;
- color:white;text-decoration:none;
- padding:11px 19px;border-radius:11px;
- font-weight:700;margin-top:10px;border:0;
- cursor:pointer;
+
+.st-sec {
+  margin:28px 0;
 }
-.section{margin:30px 0}
-.section-head{
- display:flex;justify-content:space-between;
- align-items:center;margin-bottom:15px;
+
+.st-h {
+  font-size:1.6rem;
+  font-weight:800;
+  margin:0 0 12px;
 }
-.section h2{font-size:19px;margin:0}
-.more{color:#a78bfa;text-decoration:none;font-size:13px}
-.stats{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:10px;
+
+.st-p {
+  font-size:1rem;
+  line-height:1.75;
+  margin:0 0 12px;
+  color:var(--sub);
 }
-.stat{
- background:#1c1f2e;border:1px solid #303348;
- border-radius:16px;padding:17px 10px;
+
+.st-hero {
+  text-align:center;
+  padding:42px 20px;
+  border-radius:20px;
+  background:linear-gradient(135deg,#30202b,#24202d);
+  border:1px solid #49303e;
 }
-.stat small{color:#a3a5ba;font-size:12px}
-.stat strong{display:block;font-size:25px;margin-top:5px}
-.stat span{font-size:12px;color:#a78bfa}
-.cards{
- display:grid;grid-template-columns:repeat(2,1fr);
- gap:13px;
+
+.st-hero .st-h {
+  font-size:2rem;
 }
-.card{
- background:#1c1f2e;border:1px solid #303348;
- border-radius:16px;overflow:hidden;
+
+.st-btn {
+  display:inline-block;
+  padding:12px 22px;
+  border-radius:12px;
+  background:var(--accent);
+  color:#fff;
+  text-decoration:none;
+  font-weight:700;
+  margin:5px;
 }
-.poster{
- height:145px;display:grid;place-items:center;
- font-size:47px;
+
+.st-btn.sub {
+  background:#292a34;
+  color:#f5f5f7;
+  border:1px solid #494a55;
 }
-.poster1{background:linear-gradient(135deg,#422b69,#172c52)}
-.poster2{background:linear-gradient(135deg,#713b43,#251c38)}
-.poster3{background:linear-gradient(135deg,#1c5962,#17263e)}
-.poster4{background:linear-gradient(135deg,#5b482a,#29233e)}
-.card-info{padding:12px}
-.card-info h3{font-size:15px;margin:0 0 4px}
-.card-info p{font-size:12px;color:#a3a5ba;margin:0}
-.rating{color:#fbbf24;font-size:13px;margin-top:7px}
-.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
-.tag{
- background:#302849;color:#c4b5fd;
- padding:4px 9px;border-radius:20px;font-size:11px;
+
+.st-cards {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
 }
-.category{
- display:grid;grid-template-columns:1fr 1fr;gap:12px;
+
+.st-card {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:15px 10px;
+  text-align:center;
 }
-.category a{
- padding:20px;border-radius:16px;
- text-decoration:none;color:white;
- background:#202438;border:1px solid #343950;
+
+.st-card strong {
+  display:block;
+  font-size:1.7rem;
+  color:var(--accent);
 }
-.category strong{display:block;font-size:16px}
-.category span{font-size:12px;color:#a3a5ba}
-.category .emoji{font-size:27px;margin-bottom:8px}
-.empty{
- color:#999db2;font-size:13px;
- text-align:center;padding:25px;
+
+.st-card span {
+  font-size:.9rem;
+  color:var(--sub);
 }
-footer{
- position:fixed;bottom:0;left:0;width:100%;
- background:rgba(19,21,33,.96);
- backdrop-filter:blur(12px);
- border-top:1px solid #303348;
- display:flex;justify-content:space-around;
- padding:10px 5px calc(10px + env(safe-area-inset-bottom));
- z-index:10;
+
+.st-menu {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
 }
-footer a{
- color:#9295aa;text-decoration:none;
- font-size:12px;text-align:center;flex:1;
+
+.st-menu a {
+  display:block;
+  padding:20px 14px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  text-decoration:none;
+  color:var(--text);
+  transition:.2s;
 }
-footer a span{display:block;font-size:21px}
-footer a.active{color:#a78bfa;font-weight:800}
-@media(min-width:650px){
- .cards{grid-template-columns:repeat(4,1fr)}
- .poster{height:190px}
+
+.st-menu a:hover {
+  border-color:var(--accent);
+  transform:translateY(-3px);
+}
+
+.st-menu .ico {
+  font-size:2rem;
+  display:block;
+  margin-bottom:8px;
+}
+
+.st-menu strong {
+  display:block;
+  margin-bottom:4px;
+}
+
+.st-menu p {
+  font-size:.85rem;
+  color:var(--sub);
+  margin:0;
+}
+
+.recent-list {
+  display:grid;
+  gap:10px;
+}
+
+.recent-item {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:14px;
+}
+
+.recent-icon {
+  width:45px;
+  height:45px;
+  border-radius:12px;
+  background:#38232e;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:1.5rem;
+  flex:none;
+}
+
+.recent-info {
+  min-width:0;
+  flex:1;
+}
+
+.recent-info strong {
+  display:block;
+  overflow-wrap:anywhere;
+}
+
+.recent-info small {
+  color:var(--sub);
+}
+
+.recent-rating {
+  color:var(--accent);
+  white-space:nowrap;
+  font-size:.85rem;
+}
+
+.empty {
+  text-align:center;
+  padding:25px 15px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  color:var(--sub);
+}
+
+.st-nav {
+  position:fixed;
+  bottom:0;
+  left:0;
+  z-index:50;
+  width:100%;
+  background:rgba(25,26,34,.96);
+  backdrop-filter:blur(8px);
+  border-top:1px solid var(--border);
+  padding-bottom:env(safe-area-inset-bottom);
+}
+
+.st-nav-in {
+  display:flex;
+  max-width:600px;
+  margin:0 auto;
+  justify-content:space-around;
+  padding:5px;
+}
+
+.st-nav-a {
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:2px;
+  padding:6px 2px;
+  border-radius:12px;
+  text-decoration:none;
+  color:#aaaab5;
+  font-size:12px;
+  font-weight:700;
+}
+
+.st-nav-a.is-on {
+  color:var(--accent);
+}
+
+.st-nav-i {
+  font-size:22px;
+}
+
+@media(max-width:400px) {
+  .st-cards {
+    gap:6px;
+  }
+
+  .st-card {
+    padding:12px 5px;
+  }
+
+  .st-menu {
+    grid-template-columns:1fr;
+  }
 }
 </style>
 </head>
+
 <body>
+
 <main>
 
-<header>
- <div class="logo">MY <span>ARCHIVE.</span></div>
- <div class="profile">👤</div>
-</header>
+  <!-- 메인 소개 -->
+  <section class="st-sec st-hero">
+    <h1 class="st-h">🎬 My Archive</h1>
+    <p class="st-p">
+      나만의 영화와 게임 기록을 한곳에 모아보세요.
+      기억하고 싶은 작품과 소중한 감상평을 저장할 수 있습니다.
+    </p>
 
-<!-- 메인 소개 -->
-<section class="hero">
- <small>MY PERSONAL COLLECTION</small>
- <h1>나의 작품 보관함</h1>
- <p>
-   감상한 영화와 플레이한 게임을 기록하고<br>
-   나만의 특별한 작품 목록을 만들어 보세요.
- </p>
- <a href="register.html" class="btn">+ 작품 등록하기</a>
-</section>
+    <a href="register.html" class="st-btn">＋ 작품 등록하기</a>
+    <a href="library.html" class="st-btn sub">보관함 보기</a>
+  </section>
 
-<!-- 작품 통계 -->
-<section class="section">
- <div class="section-head">
-  <h2>나의 기록</h2>
- </div>
- <div class="stats">
-  <div class="stat">
-   <small>전체 작품</small>
-   <strong>24</strong>
-   <span>MY COLLECTION</span>
-  </div>
-  <div class="stat">
-   <small>영화</small>
-   <strong>15</strong>
-   <span>🎬 MOVIES</span>
-  </div>
-  <div class="stat">
-   <small>게임</small>
-   <strong>9</strong>
-   <span>🎮 GAMES</span>
-  </div>
- </div>
-</section>
+  <!-- 작품 통계 -->
+  <section class="st-sec">
+    <h2 class="st-h">📊 나의 기록</h2>
 
-<!-- 최근 감상 작품 -->
-<section class="section">
- <div class="section-head">
-  <h2>최근 감상한 작품</h2>
-  <a href="library.html" class="more">전체 보기 →</a>
- </div>
+    <div class="st-cards">
+      <div class="st-card">
+        <strong id="totalCount">0</strong>
+        <span>전체 작품</span>
+      </div>
 
- <div class="cards">
-  <div class="card">
-   <div class="poster poster1">🎬</div>
-   <div class="card-info">
-    <h3>인터스텔라</h3>
-    <p>영화 · 최근 감상</p>
-    <div class="rating">★★★★★</div>
-    <div class="tags">
-     <span class="tag">SF</span>
-     <span class="tag">우주</span>
+      <div class="st-card">
+        <strong id="movieCount">0</strong>
+        <span>🎬 영화</span>
+      </div>
+
+      <div class="st-card">
+        <strong id="gameCount">0</strong>
+        <span>🎮 게임</span>
+      </div>
     </div>
-   </div>
-  </div>
+  </section>
 
-  <div class="card">
-   <div class="poster poster2">🎮</div>
-   <div class="card-info">
-    <h3>엘든 링</h3>
-    <p>게임 · 최근 플레이</p>
-    <div class="rating">★★★★★</div>
-    <div class="tags">
-     <span class="tag">RPG</span>
-     <span class="tag">액션</span>
+  <!-- 바로가기 -->
+  <section class="st-sec">
+    <h2 class="st-h">✨ 바로가기</h2>
+
+    <div class="st-menu">
+      <a href="library.html">
+        <span class="ico">📚</span>
+        <strong>나의 보관함</strong>
+        <p>등록한 영화와 게임을 확인하세요.</p>
+      </a>
+
+      <a href="register.html">
+        <span class="ico">✏️</span>
+        <strong>작품 등록</strong>
+        <p>새로운 작품과 감상평을 기록하세요.</p>
+      </a>
     </div>
-   </div>
-  </div>
+  </section>
 
-  <div class="card">
-   <div class="poster poster3">🎬</div>
-   <div class="card-info">
-    <h3>인셉션</h3>
-    <p>영화 · 최근 감상</p>
-    <div class="rating">★★★★☆</div>
-    <div class="tags">
-     <span class="tag">SF</span>
-     <span class="tag">스릴러</span>
-    </div>
-   </div>
-  </div>
-
-  <div class="card">
-   <div class="poster poster4">🎮</div>
-   <div class="card-info">
-    <h3>마인크래프트</h3>
-    <p>게임 · 최근 플레이</p>
-    <div class="rating">★★★★☆</div>
-    <div class="tags">
-     <span class="tag">생존</span>
-     <span class="tag">샌드박스</span>
-    </div>
-   </div>
-  </div>
- </div>
-</section>
-
-<!-- 분야별 보관함 -->
-<section class="section">
- <div class="section-head">
-  <h2>분야별 보관함</h2>
- </div>
- <div class="category">
-  <a href="library.html?type=movie">
-   <div class="emoji">🎬</div>
-   <strong>영화 보관함</strong>
-   <span>감상한 영화 모아보기 →</span>
-  </a>
-  <a href="library.html?type=game">
-   <div class="emoji">🎮</div>
-   <strong>게임 보관함</strong>
-   <span>플레이한 게임 모아보기 →</span>
-  </a>
- </div>
-</section>
-
-<!-- 즐겨찾기 -->
-<section class="section">
- <div class="section-head">
-  <h2>⭐ 나의 인생 작품</h2>
-  <a href="library.html" class="more">더 보기 →</a>
- </div>
- <div class="stat">
-  <h3 style="margin:0">가장 기억에 남는 작품</h3>
-  <p style="color:#c4b5fd;margin-bottom:0">
-   나에게 최고의 순간을 선물한 작품들을 모아보세요.
-  </p>
- </div>
-</section>
+  <!-- 최근 등록 작품 -->
+  <section class="st-sec">
+    <h2 class="st-h">🕒 최근 등록한 작품</h2>
+    <div id="recentList" class="recent-list"></div>
+  </section>
 
 </main>
 
 <!-- 하단 메뉴 -->
-<footer>
- <a href="index.html" class="active">
-  <span>⌂</span>홈
- </a>
- <a href="library.html">
-  <span>▤</span>보관함
- </a>
- <a href="register.html">
-  <span>＋</span>작품 등록
- </a>
-</footer>
+<nav class="st-nav">
+  <div class="st-nav-in">
+    <a href="index.html" class="st-nav-a is-on">
+      <span class="st-nav-i">🏠</span>
+      홈
+    </a>
+
+    <a href="library.html" class="st-nav-a">
+      <span class="st-nav-i">📚</span>
+      보관함
+    </a>
+
+    <a href="register.html" class="st-nav-a">
+      <span class="st-nav-i">➕</span>
+      등록
+    </a>
+  </div>
+</nav>
+
+<script>
+const STORAGE_KEY = "myArchive";
+
+function getData() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+  } catch {
+    return [];
+  }
+}
+
+function updateHome() {
+  const data = getData();
+
+  document.getElementById("totalCount").textContent = data.length;
+
+  document.getElementById("movieCount").textContent =
+    data.filter(item => item.type === "영화").length;
+
+  document.getElementById("gameCount").textContent =
+    data.filter(item => item.type === "게임").length;
+
+  const recentList = document.getElementById("recentList");
+  recentList.innerHTML = "";
+
+  const recent = [...data].reverse().slice(0, 3);
+
+  if (recent.length === 0) {
+    recentList.innerHTML = `
+      <div class="empty">
+        <div style="font-size:2rem">📭</div>
+        <p>아직 등록한 작품이 없습니다.</p>
+        <a href="register.html" class="st-btn">첫 작품 등록하기</a>
+      </div>
+    `;
+    return;
+  }
+
+  recent.forEach(item => {
+    const rating = Math.max(0, Math.min(5, Number(item.rating) || 0));
+
+    const card = document.createElement("div");
+    card.className = "recent-item";
+
+    const icon = document.createElement("div");
+    icon.className = "recent-icon";
+    icon.textContent = item.type === "영화" ? "🎬" : "🎮";
+
+    const info = document.createElement("div");
+    info.className = "recent-info";
+
+    const title = document.createElement("strong");
+    title.textContent = item.title || "제목 없음";
+
+    const detail = document.createElement("small");
+    detail.textContent =
+      (item.type || "작품") + " · " + (item.date || "날짜 없음");
+
+    info.append(title, detail);
+
+    const stars = document.createElement("span");
+    stars.className = "recent-rating";
+    stars.textContent = "⭐ " + rating + "/5";
+
+    card.append(icon, info, stars);
+    recentList.appendChild(card);
+  });
+}
+
+window.addEventListener("storage", updateHome);
+updateHome();
+</script>
 
 </body>
 </html>
