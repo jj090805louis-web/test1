@@ -16,9 +16,7 @@
   --border:#30313b;
 }
 
-* {
-  box-sizing:border-box;
-}
+* { box-sizing:border-box; }
 
 body {
   margin:0;
@@ -34,9 +32,7 @@ main {
   padding:24px 16px 100px;
 }
 
-.st-sec {
-  margin:28px 0;
-}
+.st-sec { margin:28px 0; }
 
 .st-h {
   font-size:1.6rem;
@@ -51,6 +47,124 @@ main {
   color:var(--sub);
 }
 
+/* 검색창 */
+.search-section {
+  margin-bottom:24px;
+}
+
+.search-box {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:6px 8px 6px 15px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+}
+
+.search-box input {
+  flex:1;
+  min-width:0;
+  padding:10px 0;
+  background:transparent;
+  border:0;
+  outline:none;
+  color:var(--text);
+  font:inherit;
+  font-size:1rem;
+}
+
+.search-box input::placeholder {
+  color:#858591;
+}
+
+.search-box button {
+  border:0;
+  border-radius:10px;
+  background:var(--accent);
+  color:white;
+  padding:10px 15px;
+  font:inherit;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.search-guide {
+  color:var(--sub);
+  font-size:.85rem;
+  margin:8px 4px;
+}
+
+.search-results {
+  display:none;
+  margin-top:14px;
+  padding:15px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+}
+
+.search-results.show {
+  display:block;
+}
+
+.search-result {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px 4px;
+  border-bottom:1px solid var(--border);
+  text-decoration:none;
+  color:var(--text);
+}
+
+.search-result:last-child {
+  border-bottom:0;
+}
+
+.search-result:hover {
+  color:var(--accent);
+}
+
+.result-icon {
+  width:42px;
+  height:42px;
+  flex:none;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:12px;
+  background:#38232e;
+  font-size:1.4rem;
+}
+
+.result-info {
+  flex:1;
+  min-width:0;
+}
+
+.result-info strong {
+  display:block;
+  overflow-wrap:anywhere;
+}
+
+.result-info small {
+  color:var(--sub);
+}
+
+.result-tags {
+  font-size:.8rem;
+  color:var(--accent);
+  overflow-wrap:anywhere;
+}
+
+.no-result {
+  text-align:center;
+  color:var(--sub);
+  padding:18px 5px;
+}
+
+/* 메인 소개 */
 .st-hero {
   text-align:center;
   padding:42px 20px;
@@ -59,9 +173,7 @@ main {
   border:1px solid #49303e;
 }
 
-.st-hero .st-h {
-  font-size:2rem;
-}
+.st-hero .st-h { font-size:2rem; }
 
 .st-btn {
   display:inline-block;
@@ -80,6 +192,7 @@ main {
   border:1px solid #494a55;
 }
 
+/* 통계 */
 .st-cards {
   display:grid;
   grid-template-columns:repeat(3,1fr);
@@ -105,6 +218,7 @@ main {
   color:var(--sub);
 }
 
+/* 바로가기 */
 .st-menu {
   display:grid;
   grid-template-columns:1fr 1fr;
@@ -144,6 +258,7 @@ main {
   margin:0;
 }
 
+/* 최근 등록 */
 .recent-list {
   display:grid;
   gap:10px;
@@ -181,9 +296,7 @@ main {
   overflow-wrap:anywhere;
 }
 
-.recent-info small {
-  color:var(--sub);
-}
+.recent-info small { color:var(--sub); }
 
 .recent-rating {
   color:var(--accent);
@@ -200,6 +313,7 @@ main {
   color:var(--sub);
 }
 
+/* 하단 메뉴 */
 .st-nav {
   position:fixed;
   bottom:0;
@@ -234,26 +348,13 @@ main {
   font-weight:700;
 }
 
-.st-nav-a.is-on {
-  color:var(--accent);
-}
-
-.st-nav-i {
-  font-size:22px;
-}
+.st-nav-a.is-on { color:var(--accent); }
+.st-nav-i { font-size:22px; }
 
 @media(max-width:400px) {
-  .st-cards {
-    gap:6px;
-  }
-
-  .st-card {
-    padding:12px 5px;
-  }
-
-  .st-menu {
-    grid-template-columns:1fr;
-  }
+  .st-cards { gap:6px; }
+  .st-card { padding:12px 5px; }
+  .st-menu { grid-template-columns:1fr; }
 }
 </style>
 </head>
@@ -261,6 +362,27 @@ main {
 <body>
 
 <main>
+
+  <!-- 검색 기능 -->
+  <section class="search-section">
+    <h2 class="st-h">🔍 작품 검색</h2>
+
+    <div class="search-box">
+      <input
+        type="search"
+        id="searchInput"
+        placeholder="영화 제목, 게임, 태그 검색..."
+        autocomplete="off"
+      >
+      <button id="searchButton" type="button">검색</button>
+    </div>
+
+    <p class="search-guide">
+      영화 제목, 게임 제목 또는 등록한 태그를 검색해 보세요.
+    </p>
+
+    <div id="searchResults" class="search-results" aria-live="polite"></div>
+  </section>
 
   <!-- 메인 소개 -->
   <section class="st-sec st-hero">
@@ -348,12 +470,14 @@ const STORAGE_KEY = "myArchive";
 
 function getData() {
   try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    const data = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    return Array.isArray(data) ? data : [];
   } catch {
     return [];
   }
 }
 
+// 메인 통계 및 최근 작품
 function updateHome() {
   const data = getData();
 
@@ -412,7 +536,96 @@ function updateHome() {
   });
 }
 
-window.addEventListener("storage", updateHome);
+// 검색 기능
+const searchInput = document.getElementById("searchInput");
+const searchButton = document.getElementById("searchButton");
+const searchResults = document.getElementById("searchResults");
+
+function searchWorks() {
+  const keyword = searchInput.value.trim().toLowerCase();
+
+  searchResults.innerHTML = "";
+
+  if (!keyword) {
+    searchResults.classList.remove("show");
+    return;
+  }
+
+  const data = getData();
+
+  const results = data.filter(item => {
+    const title = String(item.title || "").toLowerCase();
+    const type = String(item.type || "").toLowerCase();
+    const tags = Array.isArray(item.tags) ? item.tags : [];
+
+    return (
+      title.includes(keyword) ||
+      type.includes(keyword) ||
+      tags.some(tag => String(tag).toLowerCase().includes(keyword))
+    );
+  });
+
+  searchResults.classList.add("show");
+
+  const heading = document.createElement("strong");
+  heading.textContent = `검색 결과 ${results.length}개`;
+  searchResults.appendChild(heading);
+
+  if (results.length === 0) {
+    const message = document.createElement("div");
+    message.className = "no-result";
+    message.textContent = "검색 결과가 없습니다. 다른 검색어를 입력해 보세요.";
+    searchResults.appendChild(message);
+    return;
+  }
+
+  results.forEach(item => {
+    const link = document.createElement("a");
+    link.className = "search-result";
+    link.href = "library.html";
+
+    const icon = document.createElement("div");
+    icon.className = "result-icon";
+    icon.textContent = item.type === "영화" ? "🎬" : "🎮";
+
+    const info = document.createElement("div");
+    info.className = "result-info";
+
+    const title = document.createElement("strong");
+    title.textContent = item.title || "제목 없음";
+
+    const type = document.createElement("small");
+    type.textContent = item.type || "작품";
+
+    const tags = document.createElement("div");
+    tags.className = "result-tags";
+    tags.textContent = (Array.isArray(item.tags) ? item.tags : [])
+      .map(tag => "#" + tag)
+      .join(" ");
+
+    info.append(title, type, tags);
+    link.append(icon, info);
+    searchResults.appendChild(link);
+  });
+}
+
+searchButton.addEventListener("click", searchWorks);
+
+searchInput.addEventListener("keydown", event => {
+  if (event.key === "Enter") {
+    searchWorks();
+  }
+});
+
+// 입력하는 즉시 검색 결과 갱신
+searchInput.addEventListener("input", searchWorks);
+
+// 다른 페이지에서 데이터가 변경되면 갱신
+window.addEventListener("storage", () => {
+  updateHome();
+  if (searchInput.value.trim()) searchWorks();
+});
+
 updateHome();
 </script>
 
